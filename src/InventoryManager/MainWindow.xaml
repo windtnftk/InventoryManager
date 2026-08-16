@@ -1,16 +1,52 @@
-﻿<Window x:Class="InventoryManager.MainWindow"
+<Window x:Class="InventoryManager.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:InventoryManager"
         mc:Ignorable="d"
-        Title="InventoryManager" Height="300" Width="520" MinHeight="240" MinWidth="420">
-    <Grid Margin="24">
-        <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="InventoryManager" FontSize="24" FontWeight="SemiBold" />
-            <TextBlock Text="Local SQLite inventory database is ready." Margin="0,12,0,0" />
-            <TextBlock x:Name="DatabasePathText" Margin="0,16,0,0" TextWrapping="Wrap" />
+        Title="InventoryManager" Height="620" Width="1020" MinHeight="480" MinWidth="760"
+        Loaded="Window_Loaded">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Text="Items" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Active inventory items" Margin="0,4,0,0" Foreground="DimGray" />
         </StackPanel>
-    </Grid>
+
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,12">
+            <Button x:Name="AddButton" Content="Add" Width="88" Click="AddButton_Click" />
+            <Button x:Name="EditButton" Content="Edit" Width="88" Margin="8,0,0,0" Click="EditButton_Click" />
+            <Button x:Name="DeactivateButton" Content="Deactivate" Width="104" Margin="8,0,0,0" Click="DeactivateButton_Click" />
+            <Button x:Name="RefreshButton" Content="Refresh" Width="88" Margin="18,0,0,0" Click="RefreshButton_Click" />
+        </StackPanel>
+
+        <StatusBar DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <StatusBarItem>
+                <TextBlock x:Name="ItemCountText" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <DataGrid x:Name="ItemsGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  MouseDoubleClick="ItemsGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Part Code" Binding="{Binding PartCode}" Width="120" />
+                <DataGridTextColumn Header="SP Code" Binding="{Binding SpCode}" Width="120" />
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="180" />
+                <DataGridTextColumn Header="Specification" Binding="{Binding Specification}" Width="*" MinWidth="160" />
+                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="80" />
+                <DataGridTextColumn Header="Target Quantity" Binding="{Binding TargetQuantity}" Width="120" />
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
 </Window>
