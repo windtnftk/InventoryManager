@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+
+# Test
+TestResults/
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Company / Excel data
+*.xlsx
+*.xls
+
+# OS
+Thumbs.db
+Desktop.ini
