@@ -1,0 +1,40 @@
+<Window x:Class="InventoryManager.Views.InventoryCheckDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="&#xC7AC;&#xACE0;&#xC870;&#xC0AC; &#xC0C1;&#xC138;" Height="620" Width="1000" MinHeight="460" MinWidth="780"
+        WindowStartupLocation="CenterOwner" Loaded="Window_Loaded">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock x:Name="TitleText" FontSize="22" FontWeight="SemiBold" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <TextBlock Text="&#xBE44;&#xACE0;" Margin="0,0,0,4" />
+            <TextBox x:Name="NoteTextBox"
+                     MinHeight="64"
+                     IsReadOnly="True"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+            <Button Content="&#xB2EB;&#xAE30;" Width="92" Margin="0,12,0,0" HorizontalAlignment="Right" IsCancel="True" />
+        </StackPanel>
+
+        <DataGrid x:Name="DetailItemsGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="SP CODE" Binding="{Binding DisplaySpCode}" Width="110" />
+                <DataGridTextColumn Header="&#xBA85;&#xCE6D;" Binding="{Binding NameSnapshot}" Width="170" />
+                <DataGridTextColumn Header="&#xADDC;&#xACA9;" Binding="{Binding SpecificationSnapshot}" Width="*" MinWidth="150" />
+                <DataGridTextColumn Header="&#xB2E8;&#xC704;" Binding="{Binding UnitSnapshot}" Width="80" />
+                <DataGridTextColumn Header="&#xC801;&#xC815;" Binding="{Binding TargetQuantitySnapshot}" Width="90" />
+                <DataGridTextColumn Header="&#xC7AC;&#xACE0;" Binding="{Binding StockQuantity}" Width="90" />
+                <DataGridTextColumn Header="&#xAD6C;&#xB9E4;" Binding="{Binding PurchaseQuantity}" Width="90" />
+                <DataGridTextColumn Header="&#xCE74;&#xD14C;&#xACE0;&#xB9AC;" Binding="{Binding CategorySnapshot}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

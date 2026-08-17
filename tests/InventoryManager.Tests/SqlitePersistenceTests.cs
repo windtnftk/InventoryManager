@@ -24,7 +24,7 @@ public sealed class SqlitePersistenceTests
                     new Item
                     {
                         PartCode = "TEST-001",
-                        SpCode = "SP-TEST-001",
+                        SpCode = "000001",
                         Name = "Test Item 001",
                         Specification = "Temporary verification item",
                         Unit = "EA",
@@ -38,7 +38,7 @@ public sealed class SqlitePersistenceTests
                     new Item
                     {
                         PartCode = "TEST-002",
-                        SpCode = "SP-TEST-002",
+                        SpCode = "000002",
                         Name = "Test Item 002",
                         Unit = "BOX",
                         TargetQuantity = 3,
@@ -53,12 +53,16 @@ public sealed class SqlitePersistenceTests
 
             using (var verify = CreateContext(databasePath))
             {
-                var items = verify.Items.OrderBy(item => item.PartCode).ToList();
+                var items = verify.Items.OrderBy(item => item.SpCode).ToList();
 
                 Assert.True(File.Exists(databasePath));
                 Assert.Equal(2, items.Count);
-                Assert.Equal("TEST-001", items[0].PartCode);
-                Assert.Equal("TEST-002", items[1].PartCode);
+                Assert.Equal("000001", items[0].SpCode);
+                Assert.Equal("000002", items[1].SpCode);
+                Assert.Equal(10, items[0].TargetQuantity);
+                Assert.Equal(3, items[1].TargetQuantity);
+                Assert.False(items[0].IsCritical);
+                Assert.False(items[1].IsCritical);
             }
         }
         finally

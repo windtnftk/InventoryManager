@@ -1,0 +1,39 @@
+<Window x:Class="InventoryManager.Views.InventoryCheckHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="&#xC7AC;&#xACE0;&#xC870;&#xC0AC; &#xC774;&#xB825;" Height="560" Width="760" MinHeight="420" MinWidth="620"
+        WindowStartupLocation="CenterOwner" Loaded="Window_Loaded">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Text="&#xC7AC;&#xACE0;&#xC870;&#xC0AC; &#xC774;&#xB825;" FontSize="22" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <TextBlock Text="&#xC870;&#xC0AC;&#xC77C;" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <DatePicker x:Name="SearchDatePicker" Width="160" />
+                <Button Content="&#xAC80;&#xC0C9;" Width="88" Margin="8,0,0,0" Click="SearchButton_Click" />
+                <Button Content="&#xCD08;&#xAE30;&#xD654;" Width="88" Margin="8,0,0,0" Click="ClearButton_Click" />
+                <Button Content="&#xC0C1;&#xC138;&#xBCF4;&#xAE30;" Width="104" Margin="18,0,0,0" Click="DetailButton_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        <StatusBar DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <DataGrid x:Name="HistoryGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  MouseDoubleClick="HistoryGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="&#xC870;&#xC0AC;&#xC77C;" Binding="{Binding CheckDate, StringFormat=yyyy-MM-dd}" Width="140" />
+                <DataGridTextColumn Header="&#xD488;&#xBAA9; &#xC218;" Binding="{Binding ItemCount}" Width="110" />
+                <DataGridTextColumn Header="&#xAD6C;&#xB9E4;&#xC218;&#xB7C9; &#xC874;&#xC7AC; &#xD488;&#xBAA9;" Binding="{Binding PurchaseItemCount}" Width="170" />
+                <DataGridTextColumn Header="&#xBE44;&#xACE0;" Binding="{Binding Note}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

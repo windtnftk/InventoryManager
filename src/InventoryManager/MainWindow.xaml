@@ -8,19 +8,92 @@
         Loaded="Window_Loaded">
     <DockPanel Margin="16">
         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-            <TextBlock Text="Items" FontSize="24" FontWeight="SemiBold" />
-            <TextBlock Text="Active inventory items" Margin="0,4,0,0" Foreground="DimGray" />
+            <TextBlock Text="&#xD488;&#xBAA9; &#xAD00;&#xB9AC;" FontSize="24" FontWeight="SemiBold" />
         </StackPanel>
 
         <StackPanel DockPanel.Dock="Top"
                     Orientation="Horizontal"
                     Margin="0,0,0,12">
-            <Button x:Name="AddButton" Content="Add" Width="88" Click="AddButton_Click" />
-            <Button x:Name="EditButton" Content="Edit" Width="88" Margin="8,0,0,0" Click="EditButton_Click" />
-            <Button x:Name="DeactivateButton" Content="Deactivate" Width="104" Margin="8,0,0,0" Click="DeactivateButton_Click" />
-            <Button x:Name="RefreshButton" Content="Refresh" Width="88" Margin="18,0,0,0" Click="RefreshButton_Click" />
+            <Button x:Name="AddButton" Content="&#xD488;&#xBAA9; &#xCD94;&#xAC00;" Width="88" Click="AddButton_Click" />
+            <Button x:Name="EditButton" Content="&#xD488;&#xBAA9; &#xC218;&#xC815;" Width="88" Margin="8,0,0,0" Click="EditButton_Click" />
+            <Button x:Name="DeactivateButton" Content="&#xBE44;&#xD65C;&#xC131;&#xD654;" Width="104" Margin="8,0,0,0" Click="DeactivateButton_Click" />
+            <Button x:Name="RefreshButton" Content="&#xC0C8;&#xB85C;&#xACE0;&#xCE68;" Width="88" Margin="18,0,0,0" Click="RefreshButton_Click" />
+            <Button x:Name="InventoryCheckButton" Content="&#xC7AC;&#xACE0;&#xC870;&#xC0AC;" Width="96" Margin="18,0,0,0" Click="InventoryCheckButton_Click" />
+            <Button x:Name="InventoryCheckHistoryButton" Content="&#xC870;&#xC0AC;&#xC774;&#xB825;" Width="96" Margin="8,0,0,0" Click="InventoryCheckHistoryButton_Click" />
+            <Button x:Name="TsvImportButton" Content="TSV &#xAC00;&#xC838;&#xC624;&#xAE30;" Width="104" Margin="18,0,0,0" Click="TsvImportButton_Click" />
+            <Button x:Name="TsvExportButton" Content="TSV &#xB0B4;&#xBCF4;&#xB0B4;&#xAE30;" Width="104" Margin="8,0,0,0" Click="TsvExportButton_Click" />
         </StackPanel>
 
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="SP CODE SP"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0" />
+            <TextBox x:Name="SpCodeSearchTextBox"
+                     Grid.Column="1"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="DigitsOnlyTextBox_PreviewTextInput"
+                     DataObject.Pasting="DigitsOnlyTextBox_Pasting"
+                     KeyDown="SearchTextBox_KeyDown" />
+            <TextBlock Grid.Column="2"
+                       Text="&#xBA85;&#xCE6D;"
+                       VerticalAlignment="Center"
+                       Margin="12,0,8,0" />
+            <TextBox x:Name="NameSearchTextBox"
+                     Grid.Column="3"
+                     MinWidth="140"
+                     VerticalContentAlignment="Center"
+                     KeyDown="SearchTextBox_KeyDown" />
+            <TextBlock Grid.Column="4"
+                       Text="&#xADDC;&#xACA9;"
+                       VerticalAlignment="Center"
+                       Margin="12,0,8,0" />
+            <TextBox x:Name="SpecificationSearchTextBox"
+                     Grid.Column="5"
+                     MinWidth="140"
+                     VerticalContentAlignment="Center"
+                     KeyDown="SearchTextBox_KeyDown" />
+            <TextBlock Grid.Column="6"
+                       Text="&#xCE74;&#xD14C;&#xACE0;&#xB9AC;"
+                       VerticalAlignment="Center"
+                       Margin="12,0,8,0" />
+            <ComboBox x:Name="CategoryComboBox"
+                      Grid.Column="7"
+                      ItemsSource="{Binding}" />
+            <CheckBox x:Name="PrioritizeCriticalCheckBox"
+                    Grid.Column="8"
+                    Content="&#xC911;&#xC694;&#xD488;&#xBAA9; &#xC6B0;&#xC120;"
+                    IsChecked="True"
+                    VerticalAlignment="Center"
+                    Margin="12,0,0,0"
+                    Click="PrioritizeCriticalCheckBox_Click" />
+            <Button x:Name="SearchButton"
+                    Grid.Column="9"
+                    Content="&#xAC80;&#xC0C9;"
+                    Width="88"
+                    Margin="8,0,0,0"
+                    Click="SearchButton_Click" />
+            <Button x:Name="ClearSearchButton"
+                    Grid.Column="10"
+                    Content="&#xCD08;&#xAE30;&#xD654;"
+                    Width="88"
+                    Margin="8,0,0,0"
+                    Click="ClearSearchButton_Click" />
+        </Grid>
         <StatusBar DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <StatusBarItem>
                 <TextBlock x:Name="ItemCountText" />
@@ -39,13 +112,17 @@
                   SelectionUnit="FullRow"
                   MouseDoubleClick="ItemsGrid_MouseDoubleClick">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Part Code" Binding="{Binding PartCode}" Width="120" />
-                <DataGridTextColumn Header="SP Code" Binding="{Binding SpCode}" Width="120" />
-                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="180" />
-                <DataGridTextColumn Header="Specification" Binding="{Binding Specification}" Width="*" MinWidth="160" />
-                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="80" />
-                <DataGridTextColumn Header="Target Quantity" Binding="{Binding TargetQuantity}" Width="120" />
-                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120" />
+                <DataGridTextColumn Header="SP CODE" Binding="{Binding DisplaySpCode}" Width="120" />
+                <DataGridTextColumn Header="&#xC911;&#xC694;" Binding="{Binding DisplayCriticalStatus}" Width="72" />
+                <DataGridTextColumn Header="&#xBA85;&#xCE6D;" Binding="{Binding Name}" Width="180" />
+                <DataGridTextColumn Header="&#xADDC;&#xACA9;" Binding="{Binding Specification}" Width="*" MinWidth="160" />
+                <DataGridTextColumn Header="&#xB2E8;&#xC704;" Binding="{Binding Unit}" Width="80" />
+                <DataGridTextColumn Header="&#xC801;&#xC815;&#xC218;&#xB7C9;" Binding="{Binding TargetQuantity}" Width="120" />
+                <DataGridTextColumn Header="&#xCD5C;&#xADFC;&#xC7AC;&#xACE0;" Binding="{Binding DisplayLatestStockQuantity}" Width="100" />
+                <DataGridTextColumn Header="&#xCD5C;&#xADFC;&#xAD6C;&#xB9E4;" Binding="{Binding DisplayLatestPurchaseQuantity}" Width="100" />
+                <DataGridTextColumn Header="&#xCD5C;&#xADFC;&#xC870;&#xC0AC;&#xC77C;" Binding="{Binding DisplayLatestCheckDate}" Width="120" />
+                <DataGridTextColumn Header="&#xCE74;&#xD14C;&#xACE0;&#xB9AC;" Binding="{Binding Category}" Width="120" />
+                <DataGridTextColumn Header="&#xBE44;&#xACE0;" Binding="{Binding Note}" Width="180" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

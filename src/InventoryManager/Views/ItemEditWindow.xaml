@@ -1,10 +1,11 @@
 <Window x:Class="InventoryManager.Views.ItemEditWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Item" Height="520" Width="520" MinHeight="480" MinWidth="460"
+        Title="&#xD488;&#xBAA9;" Height="530" Width="520" MinHeight="490" MinWidth="460"
         WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
     <Grid Margin="18">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
@@ -15,7 +16,12 @@
                    FontWeight="SemiBold"
                    Margin="0,0,0,16" />
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <CheckBox x:Name="IsCriticalCheckBox"
+                  Grid.Row="1"
+                  Content="&#xC911;&#xC694;"
+                  Margin="0,0,0,14" />
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="130" />
@@ -29,33 +35,46 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="Part Code *" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="PartCodeTextBox" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="0" Text="SP CODE" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <DockPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,10">
+                    <TextBlock Text="SP"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0" />
+                    <TextBox x:Name="SpCodeTextBox"
+                             PreviewTextInput="DigitsOnlyTextBox_PreviewTextInput"
+                             DataObject.Pasting="DigitsOnlyTextBox_Pasting" />
+                </DockPanel>
 
-                <TextBlock Grid.Row="1" Text="SP Code" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="SpCodeTextBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="1" Text="&#xBA85;&#xCE6D; *" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <TextBox x:Name="NameTextBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" />
 
-                <TextBlock Grid.Row="2" Text="Name *" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="NameTextBox" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="2" Text="&#xADDC;&#xACA9;" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <TextBox x:Name="SpecificationTextBox" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" />
 
-                <TextBlock Grid.Row="3" Text="Specification" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="SpecificationTextBox" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="3" Text="&#xB2E8;&#xC704;" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <ComboBox x:Name="UnitComboBox"
+                          Grid.Row="3"
+                          Grid.Column="1"
+                          IsEditable="True"
+                          IsTextSearchEnabled="False"
+                          Margin="0,0,0,10" />
 
-                <TextBlock Grid.Row="4" Text="Unit" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="UnitTextBox" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="4" Text="&#xC801;&#xC815;&#xC218;&#xB7C9;" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <TextBox x:Name="TargetQuantityTextBox" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10" />
 
-                <TextBlock Grid.Row="5" Text="Target Quantity" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="TargetQuantityTextBox" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="5" Text="&#xCE74;&#xD14C;&#xACE0;&#xB9AC;" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <ComboBox x:Name="CategoryComboBox"
+                          Grid.Row="5"
+                          Grid.Column="1"
+                          IsEditable="True"
+                          IsTextSearchEnabled="False"
+                          Margin="0,0,0,10" />
 
-                <TextBlock Grid.Row="6" Text="Category" VerticalAlignment="Center" Margin="0,0,12,10" />
-                <TextBox x:Name="CategoryTextBox" Grid.Row="6" Grid.Column="1" Margin="0,0,0,10" />
-
-                <TextBlock Grid.Row="7" Text="Note" VerticalAlignment="Top" Margin="0,2,12,0" />
+                <TextBlock Grid.Row="6" Text="&#xBE44;&#xACE0;" VerticalAlignment="Top" Margin="0,2,12,0" />
                 <TextBox x:Name="NoteTextBox"
-                         Grid.Row="7"
+                         Grid.Row="6"
                          Grid.Column="1"
                          MinHeight="84"
                          AcceptsReturn="True"
@@ -64,12 +83,12 @@
             </Grid>
         </ScrollViewer>
 
-        <StackPanel Grid.Row="2"
+        <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,18,0,0">
-            <Button x:Name="SaveButton" Content="Save" Width="92" IsDefault="True" Click="SaveButton_Click" />
-            <Button x:Name="CancelButton" Content="Cancel" Width="92" Margin="8,0,0,0" IsCancel="True" />
+            <Button x:Name="SaveButton" Content="&#xC800;&#xC7A5;" Width="92" IsDefault="True" Click="SaveButton_Click" />
+            <Button x:Name="CancelButton" Content="&#xCDE8;&#xC18C;" Width="92" Margin="8,0,0,0" IsCancel="True" />
         </StackPanel>
     </Grid>
 </Window>
